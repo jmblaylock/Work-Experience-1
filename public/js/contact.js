@@ -1,6 +1,27 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
 
+// Honeypot field for spam prevention
+form.addEventListener('submit', (event) => {
+  const honeypotInput = document.querySelector("#honeypot");
+  if (honeypotInput && honeypotInput.value.trim() !== '') {
+    event.preventDefault();
+    return ("Thanks, we'll be in touch.");
+  }
+});
+
+// Timestamp field for form load time
+form.addEventListener('submit', (event) => {
+const loadedAtField = document.querySelector("#form-loaded-at");
+loadedAtField.value = Date.now();
+const elapsedMs = Date.now() - Number('#formLoadedAt');
+  if (!Number.isFinite('#formLoadedAt') || elapsedMs < 3000) {
+    event.preventDefault();
+    return ("Thanks, we'll be in touch.");
+  };
+});
+
+
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
 

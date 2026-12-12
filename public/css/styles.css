@@ -643,6 +643,11 @@ img {
   margin-bottom: 6px;
 }
 
+#honeypot {
+  position: absolute;
+  left: -10000px;
+}
+
 .contact-form input,
 .contact-form textarea {
   display: block;
