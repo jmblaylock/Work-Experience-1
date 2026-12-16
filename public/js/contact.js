@@ -1,26 +1,6 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
-
-// Honeypot field for spam prevention
-form.addEventListener('submit', (event) => {
-  const honeypotInput = document.querySelector("#honeypot");
-  if (honeypotInput && honeypotInput.value.trim() !== '') {
-    event.preventDefault();
-    return ("Thanks, we'll be in touch.");
-  }
-});
-
-// Timestamp field for form load time
-form.addEventListener('submit', (event) => {
-const loadedAtField = document.querySelector("#form-loaded-at");
-loadedAtField.value = Date.now();
-const elapsedMs = Date.now() - Number('#formLoadedAt');
-  if (!Number.isFinite('#formLoadedAt') || elapsedMs < 3000) {
-    event.preventDefault();
-    return ("Thanks, we'll be in touch.");
-  };
-});
-
+const pageLoadTime = performance.now();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -29,6 +9,18 @@ form.addEventListener('submit', async (event) => {
   button.disabled = true;
   statusEl.textContent = '';
   statusEl.className = 'form-status';
+  const honeypot = document.querySelector("#honeypot");
+  const submitTime = performance.now();
+  const elapsedMs = submitTime - pageLoadTime;
+  const elapsedSeconds = (elapsedMs / 1000).toFixed(2);
+  if (honeypot.value.length > 0 || elapsedSeconds < 3) {
+    console.log("Honeypot triggered.");
+    console.log(`Time to submit the form: ${elapsedSeconds} seconds`);
+    button.disabled = true;
+    statusEl.textContent = "Thanks, we'll be in touch.";
+    statusEl.classList.add('form-status--success');
+    return;
+  }
 
   const data = Object.fromEntries(new FormData(form));
 
