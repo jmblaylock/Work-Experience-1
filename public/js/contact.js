@@ -1,5 +1,6 @@
 const form = document.getElementById('contact-form');
 const statusEl = document.getElementById('form-status');
+const pageLoadTime = performance.now();
 
 form.addEventListener('submit', async (event) => {
   event.preventDefault();
@@ -8,6 +9,18 @@ form.addEventListener('submit', async (event) => {
   button.disabled = true;
   statusEl.textContent = '';
   statusEl.className = 'form-status';
+  const honeypot = document.querySelector("#honeypot");
+  const submitTime = performance.now();
+  const elapsedMs = submitTime - pageLoadTime;
+  const elapsedSeconds = (elapsedMs / 1000).toFixed(2);
+  if (honeypot.value.length > 0 || elapsedSeconds < 3) {
+    console.log("Honeypot triggered.");
+    console.log(`Time to submit the form: ${elapsedSeconds} seconds`);
+    button.disabled = true;
+    statusEl.textContent = "Thanks, we'll be in touch.";
+    statusEl.classList.add('form-status--success');
+    return;
+  }
 
   const data = Object.fromEntries(new FormData(form));
 
